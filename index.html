@@ -129,6 +129,47 @@
     .case-links a { color: var(--cyan); font-weight: 700; text-decoration: none; }
     .case-links a:hover { text-decoration: underline; }
 
+    /* screenshot filmstrip */
+    .case > * { min-width: 0; }
+    #work { overflow-x: clip; }
+    @media (max-width: 520px) { .phones img { width: 30%; margin-inline: -2.5%; } }
+    .strip { grid-column: 1 / -1; order: 3; margin-top: 18px; }
+    .strip-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 16px; }
+    .strip-head b { font-size: 1rem; letter-spacing: -.01em; }
+    .strip-head span { color: #7f93ab; font: .72rem "DM Mono", monospace; }
+    .strip-view { overflow: hidden; padding: 10px 0 26px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+    .strip-track { display: flex; gap: 18px; width: max-content; animation: scroll 70s linear infinite; }
+    .strip-view:hover .strip-track, .strip-view:focus-within .strip-track { animation-play-state: paused; }
+    .strip .browser { position: relative; width: clamp(260px, 34vw, 470px); flex: none; cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s; }
+    .strip .browser:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(89,225,255,.5); }
+    .strip .browser img { aspect-ratio: 16 / 10; display: block; }
+
+    /* phone screenshot fan */
+    .phones { display: flex; justify-content: center; align-items: flex-end; padding: 16px 0 34px; }
+    .phones img { width: 31%; max-width: 200px; aspect-ratio: 242 / 525; object-fit: cover; border-radius: 22px; border: 1px solid rgba(255,255,255,.16); background: #0b141a; box-shadow: 0 34px 60px -24px rgba(0,0,0,.95); margin-inline: -3.5%; cursor: zoom-in; position: relative; transition: transform .55s cubic-bezier(.2,.7,.2,1); animation: float 6s ease-in-out infinite; }
+    .phones img:nth-child(1) { transform: rotate(-8deg) translateY(22px); animation-delay: -1s; }
+    .phones img:nth-child(2) { z-index: 2; transform: translateY(-4px) scale(1.08); animation-delay: -3s; }
+    .phones img:nth-child(3) { transform: rotate(8deg) translateY(22px); animation-delay: -5s; }
+    .phones:hover img:nth-child(1) { transform: rotate(-12deg) translate(-26px, 14px); }
+    .phones:hover img:nth-child(3) { transform: rotate(12deg) translate(26px, 14px); }
+    .phones img:hover { z-index: 3; }
+    .phones img[hidden] { display: none; }
+    @keyframes float { 50% { translate: 0 -10px; } }
+    .media-note { text-align: center; color: #7f93ab; font: .72rem "DM Mono", monospace; margin: 0 0 18px; }
+
+    /* lightbox */
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 56px 16px 70px; background: rgba(3,8,16,.93); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s; }
+    .lightbox.open { opacity: 1; }
+    .lightbox[hidden] { display: none; }
+    .lightbox img { max-width: min(1200px, 94vw); max-height: 80vh; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 100px rgba(0,0,0,.7); transform: scale(.96); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .lightbox.open img { transform: none; }
+    .lightbox p { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; margin: 0; color: #9fb1c3; font: .78rem "DM Mono", monospace; }
+    .lightbox button { position: absolute; appearance: none; border: 1px solid rgba(255,255,255,.2); background: rgba(14,26,43,.8); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
+    .lightbox .lb-close { top: 14px; right: 14px; }
+    .lightbox .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+    .lightbox .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+    .lightbox button:hover { border-color: var(--cyan); }
+
     /* whatsapp demo */
     .phone { width: min(340px, 100%); margin-inline: auto; border-radius: 34px; padding: 12px; background: #050b14; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); }
     .phone-screen { border-radius: 24px; overflow: hidden; background: #0b141a; height: 470px; display: flex; flex-direction: column; }
@@ -272,6 +313,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .reveal, .msg { opacity: 1; transform: none; }
+      .strip-view { overflow-x: auto; }
     }
   </style>
 </head>
@@ -336,7 +378,7 @@
           <div class="kicker">Selected work / 01</div>
           <div>
             <h2>Real products, real money moving through them.</h2>
-            <p class="section-lede">Four platforms where I owned the hard parts: who can see what, who gets paid how much, and what happens when a payment fails at 2am.</p>
+            <p class="section-lede">Five platforms where I owned the hard parts: who can see what, who gets paid how much, and what happens when a payment fails at 2am.</p>
           </div>
         </div>
 
@@ -359,6 +401,17 @@
             <div class="metrics"><span><b>500+</b>partner venues</span><span><b>5</b>role-scoped portals</span><span><b>100+</b>corporate partners</span></div>
             <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>PayFast</span><span>PDFKit</span><span>QR</span><span>AWS S3</span></div>
             <div class="case-links"><a href="https://gympassport.pk" target="_blank" rel="noopener">Visit live site ↗</a></div>
+          </div>
+          <div class="strip reveal" data-gallery="GymPassport">
+            <div class="strip-head"><b>Live website</b><span>gympassport.pk · click any screen to enlarge</span></div>
+            <div class="strip-view"><div class="strip-track">
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>gympassport.pk</span></div><img src="assets/work/gp-home.webp" alt="GymPassport homepage" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>gympassport.pk</span></div><img src="assets/work/gp-scroll1.webp" alt="GymPassport how-it-works section" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>gympassport.pk</span></div><img src="assets/work/gp-scroll2.webp" alt="GymPassport membership section" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>gympassport.pk/corporate</span></div><img src="assets/work/gp-corporate.webp" alt="GymPassport corporate wellness page" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>gympassport.pk/locateGym</span></div><img src="assets/work/gp-venues.webp" alt="GymPassport venue finder" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>gympassport.pk/locateGym</span></div><img src="assets/work/gp-venues2.webp" alt="GymPassport venue listings" loading="lazy" data-zoom></figure>
+            </div></div>
           </div>
         </article>
 
@@ -384,12 +437,32 @@
             </dl>
             <div class="metrics"><span><b>10K+</b>products searchable</span><span><b>2</b>languages, one query</span></div>
             <div class="tags"><span>Laravel</span><span>MySQL</span><span>OpenAI API</span><span>REST</span><span>Blade</span></div>
-            <div class="case-links"><a href="https://bnwcollections.com" target="_blank" rel="noopener">Visit live site ↗</a></div>
+            <div class="case-links"><a href="https://bnwcollections.com" target="_blank" rel="noopener">Visit live store ↗</a></div>
+          </div>
+          <div class="strip reveal" data-gallery="BNW Collections storefront">
+            <div class="strip-head"><b>Live storefront</b><span>bnwcollections.com · click any screen to enlarge</span></div>
+            <div class="strip-view"><div class="strip-track">
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com</span></div><img src="assets/work/bnw-menu.webp" alt="BNW homepage with category mega menu" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com</span></div><img src="assets/work/bnw-featured.webp" alt="Featured products and brand banners" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com/categories/camera-prices-in-pakistan</span></div><img src="assets/work/bnw-category.webp" alt="Category listing with brand, type and price filters" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com</span></div><img src="assets/work/bnw-search.webp" alt="Storefront search" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com/search</span></div><img src="assets/work/bnw-results.webp" alt="Search results" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com/products/…</span></div><img src="assets/work/bnw-product.webp" alt="Product detail page" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>bnwcollections.com</span></div><img src="assets/work/bnw-categories.webp" alt="Popular categories and new arrivals" loading="lazy" data-zoom></figure>
+            </div></div>
           </div>
         </article>
 
         <article class="case">
           <div class="case-media reveal">
+            <div class="phones" data-gallery="Calisfix iOS app">
+              <img src="assets/work/calisfix-1.webp" alt="Calisfix home: Arabic–English calisthenics programs" loading="lazy" data-zoom>
+              <img src="assets/work/calisfix-3.webp" alt="Calisfix private 1-to-1 coaching plan" loading="lazy" data-zoom>
+              <img src="assets/work/calisfix-4.webp" alt="Calisfix nutrition plan by day" loading="lazy" data-zoom>
+              <img src="assets/work/calisfix-2.webp" alt="Calisfix mobility program" loading="lazy" data-zoom hidden>
+              <img src="assets/work/calisfix-5.webp" alt="Calisfix metrics and workout video" loading="lazy" data-zoom hidden>
+            </div>
+            <p class="media-note">Calisfix iOS app · screens from its App Store listing</p>
             <div class="lifecycle" aria-label="Subscription lifecycle: trial, active, renewal, payment failed, retry, recovered">
               <div class="lc-head"><span>subscription · sub_8F2K</span><span class="lc-src">Stripe · Apple IAP</span></div>
               <ol>
@@ -412,6 +485,31 @@
               <dt>Built</dt><dd>Payment and coupon flows (Paymob, Stripe, Apple IAP), invoices, workout and nutrition tooling, chat, notifications, analytics and role-aware privacy.</dd>
             </dl>
             <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>Stripe</span><span>Apple IAP</span><span>Paymob</span><span>Firebase</span></div>
+            <div class="case-links"><a href="https://apps.apple.com/app/id6572310423" target="_blank" rel="noopener">Calisfix on the App Store ↗</a></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media reveal">
+            <div class="phones" data-gallery="Pieces Jigsaw Puzzles iOS app">
+              <img src="assets/work/pieces-2.webp" alt="Pieces reorganization puzzle mode" loading="lazy" data-zoom>
+              <img src="assets/work/pieces-3.webp" alt="Pieces rotating mode with photo upload" loading="lazy" data-zoom>
+              <img src="assets/work/pieces-5.webp" alt="Pieces timed puzzle mode" loading="lazy" data-zoom>
+              <img src="assets/work/pieces-1.webp" alt="Pieces word search mode" loading="lazy" data-zoom hidden>
+              <img src="assets/work/pieces-4.webp" alt="Pieces sequence mode and print orders" loading="lazy" data-zoom hidden>
+            </div>
+            <p class="media-note">Pieces iOS app · screens from its App Store listing</p>
+          </div>
+          <div class="reveal d1">
+            <div class="case-tag">Creator media · Subscriptions</div>
+            <h3>Pieces Jigsaw Puzzles <span style="color:var(--muted);font-weight:600">by Apiece</span></h3>
+            <p>An ad-free puzzle app with 3,500+ photo puzzles, several game modes, uploads of your own photos, and orders for printed copies.</p>
+            <dl>
+              <dt>My role</dt><dd>NestJS backend for the creator media platform behind the app.</dd>
+              <dt>Built</dt><dd>Async image processing on Bull and Redis queues, subscriptions through Stripe and Apple in-app purchases, and content moderation.</dd>
+            </dl>
+            <div class="tags"><span>NestJS</span><span>Bull</span><span>Redis</span><span>Stripe</span><span>Apple IAP</span></div>
+            <div class="case-links"><a href="https://apps.apple.com/app/id6477374781" target="_blank" rel="noopener">Pieces on the App Store ↗</a></div>
           </div>
         </article>
 
@@ -499,7 +597,6 @@ oci_execute($stmt);
         </div>
         <div class="grid">
           <article class="card reveal" data-stack="node"><div class="case-tag">NestJS · MongoDB · React</div><h3>Hemlock</h3><p>Social commerce marketplace: multi-seller orders, commissions, country-aware visibility, international shipping and moderation.</p></article>
-          <article class="card reveal d1" data-stack="node"><div class="case-tag">NestJS · Bull/Redis · Stripe</div><h3>Apiece</h3><p>Creator-driven jigsaw platform with async image processing, subscriptions, Apple IAP and moderation.</p></article>
           <article class="card reveal d2" data-stack="node"><div class="case-tag">NestJS · Next.js</div><h3>Frankfurt Chauffeur</h3><p>Ride-booking platform: rebooking, priced add-ons, payment-state transitions and role-specific workflows.</p></article>
           <article class="card reveal" data-stack="node"><div class="case-tag">NestJS · MongoDB</div><h3>Community Social Backend</h3><p>Reusable backend for feeds, nested comments, reactions, follows, stories, notifications and direct/product chat.</p></article>
           <article class="card reveal d1" data-stack="php"><div class="case-tag">Laravel · Passport · Stripe</div><h3>Forsa Marketplace</h3><p>Location-aware multi-vendor marketplace with nearby discovery, offers, protected transactions and Stripe payments.</p></article>
@@ -576,8 +673,33 @@ oci_execute($stmt);
 
   <footer><div class="shell footer-inner"><span>© 2026 Hafiz Anas Abdullah · Lahore, Pakistan</span><span>Payments · Subscriptions · Multi-role platforms</span></div></footer>
 
+  <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <img alt="">
+    <p></p>
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <button class="lb-prev" type="button" aria-label="Previous screenshot">‹</button>
+    <button class="lb-next" type="button" aria-label="Next screenshot">›</button>
+  </div>
   <script>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // filmstrips: duplicate the set so the loop is seamless
+    document.querySelectorAll('.strip-track').forEach(t => [...t.children].forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); d.querySelector('img').removeAttribute('data-zoom'); d.querySelector('img').dataset.zoomClone = ''; t.appendChild(d); }));
+    // lightbox
+    const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+    let group = [], gi = 0, lastFocus = null;
+    const showLb = () => { const im = group[gi]; lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = `${im.closest('[data-gallery]').dataset.gallery} · ${im.alt} · ${gi + 1}/${group.length}`; };
+    const openLb = img => {
+      const g = img.closest('[data-gallery]'); group = [...g.querySelectorAll('img[data-zoom]')];
+      gi = Math.max(0, group.indexOf(img.hasAttribute('data-zoom') ? img : group.find(x => x.src === img.src)));
+      lastFocus = document.activeElement; showLb(); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('open')); lb.querySelector('.lb-close').focus();
+      document.body.style.overflow = 'hidden';
+    };
+    const closeLb = () => { lb.classList.remove('open'); setTimeout(() => lb.hidden = true, 220); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+    const step = d => { gi = (gi + d + group.length) % group.length; showLb(); };
+    document.querySelectorAll('[data-gallery] img').forEach(img => { img.tabIndex = img.closest('[aria-hidden]') ? -1 : 0; img.addEventListener('click', () => openLb(img)); img.addEventListener('keydown', e => { if (e.key === 'Enter') openLb(img); }); });
+    lb.querySelector('.lb-close').onclick = closeLb; lb.querySelector('.lb-prev').onclick = () => step(-1); lb.querySelector('.lb-next').onclick = () => step(1);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
     // scroll progress
     const bar = document.querySelector('.progress');
     addEventListener('scroll', () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`; }, { passive: true });
