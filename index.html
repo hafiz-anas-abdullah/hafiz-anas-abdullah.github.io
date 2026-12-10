@@ -3,285 +3,648 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hafiz Anas Abdullah — Backend & Full-Stack Engineer</title>
-  <meta name="description" content="Senior backend and full-stack engineer and team lead specializing in Node.js, NestJS, Core PHP, Laravel, React and Next.js.">
+  <title>Hafiz Anas Abdullah — Backend & Full Stack Engineer</title>
+  <meta name="description" content="Hafiz Anas Abdullah builds the backends behind payments, subscriptions and multi-role platforms in NestJS and Laravel. Senior engineer and team lead in Lahore, open to roles and freelance projects.">
   <meta name="theme-color" content="#07111f">
+  <link rel="canonical" href="https://hafiz-anas-abdullah.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hafiz Anas Abdullah — Backend & Full Stack Engineer">
+  <meta property="og:description" content="I build the backends behind payments, subscriptions and multi-role platforms in NestJS and Laravel.">
+  <meta property="og:url" content="https://hafiz-anas-abdullah.github.io/">
+  <meta property="og:image" content="https://hafiz-anas-abdullah.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Hafiz Anas Abdullah","jobTitle":"Senior Backend & Full Stack Engineer","worksFor":{"@type":"Organization","name":"Softzee Solutions"},"address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"email":"mailto:hafizmwk@gmail.com","url":"https://hafiz-anas-abdullah.github.io/","sameAs":["https://github.com/hafiz-anas-abdullah","https://www.linkedin.com/in/hafiz-anas-abdullah/"]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M16 46 29 17h7l13 29h-9l-2-6H27l-2 6h-9Zm14-13h6l-3-8-3 8Z' fill='%2359e1ff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2359e1ff'%3EHA%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --ink: #07111f;
-      --ink-2: #0b1728;
-      --ink-3: #102238;
-      --text: #f4f8fc;
-      --muted: #a8b9ca;
-      --line: rgba(255,255,255,.12);
-      --cyan: #59e1ff;
-      --cyan-2: #b4f3ff;
-      --lime: #bbf451;
-      --max: 1180px;
+      --ink: #07111f; --ink-2: #0b1728; --ink-3: #102238;
+      --text: #f4f8fc; --muted: #a8b9ca; --line: rgba(255,255,255,.12);
+      --cyan: #59e1ff; --cyan-2: #b4f3ff; --lime: #bbf451; --max: 1180px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--ink);
-      color: var(--text);
-      font-family: Manrope, system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(to bottom, #000, transparent 80%);
-      z-index: -2;
-    }
+    body { margin: 0; background: var(--ink); color: var(--text); font-family: Manrope, system-ui, sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, #000, transparent 80%); z-index: -2; }
     a { color: inherit; }
-    .shell { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-    .skip { position: fixed; left: 16px; top: -60px; padding: 10px 14px; background: var(--cyan); color: var(--ink); z-index: 20; }
+    img, video { display: block; max-width: 100%; }
+    .shell { width: min(var(--max), calc(100% - 32px)); margin-inline: auto; }
+    .skip { position: fixed; left: 16px; top: -60px; padding: 10px 14px; background: var(--cyan); color: var(--ink); z-index: 30; }
     .skip:focus { top: 16px; }
-    .nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(7,17,31,.82); backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--cyan); transform-origin: 0 50%; transform: scaleX(0); z-index: 25; }
+
+    /* nav */
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(7,17,31,.8); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
-    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); background: var(--cyan); border-radius: 9px; font-family: "DM Mono", monospace; font-size: .9rem; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); background: var(--cyan); border-radius: 9px; font: 500 .85rem "DM Mono", monospace; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
-    .nav-links .contact-link { color: var(--ink); background: var(--text); padding: 9px 15px; border-radius: 999px; }
-    .hero { min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 76px 0 62px; position: relative; }
-    .hero::after {
-      content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: 35px;
-      border: 1px solid rgba(89,225,255,.2); border-radius: 50%;
-      box-shadow: 0 0 0 80px rgba(89,225,255,.025), 0 0 0 160px rgba(89,225,255,.018);
-      pointer-events: none;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 80px; align-items: end; }
-    .eyebrow { margin: 0 0 20px; display: flex; align-items: center; gap: 10px; color: var(--cyan); font: 500 .84rem/1.4 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .nav-links .cta { color: var(--ink); background: var(--cyan); padding: 9px 16px; border-radius: 999px; }
+    .nav-links .cta:hover { color: var(--ink); background: var(--cyan-2); }
+
+    /* hero */
+    .hero { padding: 72px 0 40px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; width: 760px; height: 760px; right: -260px; top: -120px; background: radial-gradient(circle, rgba(89,225,255,.16), transparent 62%); pointer-events: none; z-index: -1; animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate(-80px, 60px) scale(1.1); } }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+    .eyebrow { margin: 0 0 20px; display: flex; align-items: center; gap: 10px; color: var(--cyan); font: 500 .82rem/1.4 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
     .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
-    h1 { margin: 0; max-width: 850px; font-size: clamp(3.3rem, 8vw, 7.4rem); line-height: .94; letter-spacing: -.07em; font-weight: 700; }
-    h1 span { color: var(--cyan); }
-    .intro { max-width: 720px; margin: 30px 0 0; color: #c5d2df; font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.65; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 36px; }
-    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 50px; padding: 0 20px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; font-weight: 700; transition: .2s ease; }
-    .button.primary { background: var(--cyan); color: var(--ink); border-color: var(--cyan); }
+    h1 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.055em; font-weight: 800; }
+    h1 .rotator { display: grid; color: var(--cyan); white-space: nowrap; overflow: hidden; padding-bottom: .08em; }
+    h1 .rotator span { grid-area: 1/1; transform: translateY(140%); transition: transform .55s cubic-bezier(.7,0,.2,1); }
+    h1 .rotator span.on { transform: none; }
+    h1 .rotator span.was { transform: translateY(-140%); }
+    .intro { max-width: 600px; margin: 26px 0 0; color: #c5d2df; font-size: clamp(1.02rem, 1.5vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; align-items: center; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 50px; padding: 0 20px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 700; transition: transform .2s, border-color .2s, background .2s; }
+    .button.primary { background: var(--cyan); color: var(--ink); border-color: var(--cyan); box-shadow: 0 10px 40px -10px rgba(89,225,255,.6); }
     .button:hover, .button:focus-visible { transform: translateY(-2px); border-color: var(--cyan); }
-    .signal { border-left: 1px solid var(--line); padding-left: 28px; }
-    .signal-label { color: var(--muted); font: .76rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
-    .signal strong { display: block; margin: 8px 0 22px; font-size: 1.08rem; }
-    .availability { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font: .8rem "DM Mono", monospace; }
-    .availability i { width: 8px; height: 8px; background: currentColor; border-radius: 50%; box-shadow: 0 0 0 5px rgba(187,244,81,.08); }
-    .proof-strip { border-block: 1px solid var(--line); background: var(--ink-2); }
-    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .proof-item { padding: 27px 22px; border-right: 1px solid var(--line); }
-    .proof-item:first-child { padding-left: 0; }
-    .proof-item:last-child { border-right: 0; }
-    .proof-item b { display: block; color: var(--cyan); font: 500 .8rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
-    .proof-item span { display: block; margin-top: 5px; color: #d5dee8; font-weight: 700; }
+    .text-link { color: var(--muted); font-weight: 600; font-size: .92rem; }
+    .text-link:hover { color: var(--cyan); }
+    .availability { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; color: var(--lime); font: .8rem/1.5 "DM Mono", monospace; }
+    .availability i { flex: none; width: 8px; height: 8px; background: currentColor; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(187,244,81,.5); } 70% { box-shadow: 0 0 0 10px rgba(187,244,81,0); } 100% { box-shadow: 0 0 0 0 rgba(187,244,81,0); } }
+
+    /* hero showcase */
+    .showcase { position: relative; aspect-ratio: 1 / .86; perspective: 1400px; }
+    .stage { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .25s ease-out; }
+    .browser { position: absolute; background: #0e1a2b; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(89,225,255,.05); }
+    .browser .bar { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #13233a; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .browser .bar i { width: 8px; height: 8px; border-radius: 50%; background: #2c4060; }
+    .browser .bar i:first-child { background: #ff5f57; } .browser .bar i:nth-child(2) { background: #febc2e; } .browser .bar i:nth-child(3) { background: #28c840; }
+    .browser .bar span { margin-left: 8px; color: #7f93ab; font: .66rem "DM Mono", monospace; }
+    .browser video, .browser img { width: 100%; aspect-ratio: 1280 / 588; object-fit: cover; object-position: top; }
+    .b1 { width: 92%; left: 0; top: 4%; transform: translateZ(40px); z-index: 2; }
+    .b2 { width: 62%; right: -4%; bottom: 2%; transform: translateZ(90px) rotate(-2deg); z-index: 3; animation: float 7s ease-in-out infinite; }
+    .chip { position: absolute; z-index: 4; padding: 10px 14px; border-radius: 12px; background: rgba(11,23,40,.9); border: 1px solid rgba(89,225,255,.3); backdrop-filter: blur(10px); font: .74rem/1.35 "DM Mono", monospace; color: var(--cyan-2); box-shadow: 0 18px 40px -16px rgba(0,0,0,.7); animation: float 6s ease-in-out infinite; }
+    .chip b { display: block; color: var(--text); font: 800 1.1rem Manrope, sans-serif; }
+    .chip.c1 { left: -4%; bottom: 14%; animation-delay: -2s; transform: translateZ(120px); }
+    .chip.c2 { right: 2%; top: -2%; animation-delay: -4s; transform: translateZ(120px); }
+    @keyframes float { 50% { translate: 0 -10px; } }
+
+    /* stats + marquee */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); background: var(--ink-2); margin-top: 56px; }
+    .stat { padding: 26px 22px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.04em; line-height: 1; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font: .76rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .marquee { overflow: hidden; border-bottom: 1px solid var(--line); padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .marquee-track { display: flex; gap: 46px; width: max-content; animation: scroll 38s linear infinite; }
+    .marquee-track span { color: #7f93ab; font: 500 .95rem "DM Mono", monospace; white-space: nowrap; }
+    .marquee-track span::before { content: "◆"; margin-right: 46px; color: var(--cyan); font-size: .6rem; vertical-align: middle; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* sections */
     section { padding: 110px 0; }
-    .section-head { display: grid; grid-template-columns: .65fr 1.35fr; gap: 50px; align-items: start; margin-bottom: 50px; }
+    .section-head { display: grid; grid-template-columns: .6fr 1.4fr; gap: 50px; align-items: start; margin-bottom: 56px; }
     .kicker { color: var(--cyan); font: 500 .82rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
-    h2 { margin: 0; font-size: clamp(2.1rem, 5vw, 4.3rem); line-height: 1.05; letter-spacing: -.045em; }
+    h2 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -.045em; }
     .section-lede { margin: 18px 0 0; max-width: 700px; color: var(--muted); font-size: 1.05rem; }
-    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 30px; }
+
+    /* case studies */
+    .case { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+    .case:nth-of-type(even) { grid-template-columns: .85fr 1.15fr; }
+    .case:nth-of-type(even) .case-media { order: 2; }
+    .case-media { position: relative; }
+    .case-media .browser { position: relative; width: 100%; }
+    .case-media .browser.mini { position: absolute; width: 46%; right: -6%; bottom: -12%; transform: rotate(2deg); }
+    .case-tag { color: var(--cyan); font: .76rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .case h3 { margin: 12px 0 14px; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.035em; line-height: 1.1; }
+    .case p { color: var(--muted); margin: 0 0 14px; }
+    .case dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 20px 0; font-size: .94rem; }
+    .case dt { color: var(--cyan-2); font: .74rem/1.9 "DM Mono", monospace; text-transform: uppercase; }
+    .case dd { margin: 0; color: #d7e0e9; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .metrics span { padding: 10px 14px; border-radius: 10px; background: rgba(89,225,255,.07); border: 1px solid rgba(89,225,255,.18); font: .78rem "DM Mono", monospace; color: var(--cyan-2); }
+    .metrics b { display: block; color: var(--text); font: 800 1.15rem Manrope, sans-serif; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tags span { padding: 5px 9px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 6px; color: #cfdbe6; font: .72rem "DM Mono", monospace; }
+    .case-links { display: flex; gap: 18px; margin-top: 22px; }
+    .case-links a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .case-links a:hover { text-decoration: underline; }
+
+    /* whatsapp demo */
+    .phone { width: min(340px, 100%); margin-inline: auto; border-radius: 34px; padding: 12px; background: #050b14; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9); }
+    .phone-screen { border-radius: 24px; overflow: hidden; background: #0b141a; height: 470px; display: flex; flex-direction: column; }
+    .wa-head { background: #1f2c34; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .9rem; }
+    .wa-head i { width: 30px; height: 30px; border-radius: 50%; background: #f5c518; display: grid; place-items: center; color: #111; font: 800 .7rem Manrope; font-style: normal; }
+    .wa-head small { display: block; color: #8696a0; font-weight: 500; font-size: .7rem; }
+    .wa-body { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.02), transparent 40%), #0b141a; }
+    .msg { max-width: 82%; padding: 8px 11px; border-radius: 10px; font-size: .84rem; line-height: 1.45; opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .35s, transform .35s; }
+    .msg.show { opacity: 1; transform: none; }
+    .msg.in { align-self: flex-end; background: #005c4b; border-top-right-radius: 2px; }
+    .msg.out { align-self: flex-start; background: #1f2c34; border-top-left-radius: 2px; }
+    .msg.typing { color: #8696a0; font-style: italic; }
+    .msg .p { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: .8rem; }
+    .msg .p:first-of-type { border-top: 0; }
+    .msg .p b { white-space: nowrap; }
+    .demo-note { text-align: center; color: #7f93ab; font: .72rem "DM Mono", monospace; margin-top: 14px; }
+
+    /* lifecycle visual */
+    .lifecycle { border: 1px solid var(--line); border-radius: 16px; background: #050b14; padding: 22px; font: .8rem/1.5 "DM Mono", monospace; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+    .lc-head { display: flex; justify-content: space-between; color: #7f93ab; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .lc-src { color: var(--cyan-2); }
+    .lifecycle ol { list-style: none; margin: 0; padding: 0; position: relative; }
+    .lifecycle li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 8px; position: relative; color: #9fb1c3; opacity: .35; transition: opacity .4s, background .4s; }
+    .lifecycle li::before { content: ""; position: absolute; left: 6px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+    .lifecycle li b { color: var(--text); font-weight: 500; }
+    .lifecycle li.warn::before { background: #ff8a65; } .lifecycle li.warn b { color: #ffb199; }
+    .lifecycle li.ok::before { background: var(--lime); } .lifecycle li.ok b { color: var(--lime); }
+    .lifecycle li.lit { opacity: 1; }
+    .lifecycle li.now { background: rgba(89,225,255,.08); }
+    @media (max-width: 520px) { .lifecycle li { grid-template-columns: 1fr; gap: 0; } }
+
+    /* legacy visual */
+    .legacy { border: 1px solid var(--line); border-radius: 16px; background: var(--ink-2); padding: 28px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; font: .78rem/1.6 "DM Mono", monospace; }
+    .legacy pre { margin: 0; padding: 16px; border-radius: 10px; background: #050b14; border: 1px solid var(--line); white-space: pre; overflow-x: auto; min-height: 210px; font-size: .74rem; }
+    .legacy .old { color: #9aa7b3; }
+    .legacy .new { color: var(--cyan-2); }
+    .legacy .arrow { color: var(--cyan); font-size: 1.6rem; animation: nudge 1.6s ease-in-out infinite; }
+    @keyframes nudge { 50% { transform: translateX(6px); } }
+
+    /* architecture */
+    .arch { background: var(--ink-2); border-block: 1px solid var(--line); }
+    .arch-box { border: 1px solid var(--line); border-radius: 18px; background: rgba(7,17,31,.6); padding: 18px; }
+    .arch-box svg { width: 100%; height: auto; }
+    .arch-box .node rect { fill: #0e1d31; stroke: rgba(89,225,255,.35); }
+    .arch-box .node.hot rect { fill: rgba(89,225,255,.12); stroke: var(--cyan); }
+    .arch-box text { fill: #d7e0e9; font: 600 13px Manrope, sans-serif; }
+    .arch-box text.sub { fill: #7f93ab; font: 11px "DM Mono", monospace; }
+    .arch-box .wire { stroke: rgba(89,225,255,.28); stroke-width: 1.5; fill: none; }
+    .arch-box .flow { stroke: var(--cyan); stroke-width: 2; fill: none; stroke-dasharray: 6 18; animation: dash 1.4s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .cap { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--ink); }
+    .cap h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .cap p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    /* more projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 26px; }
     .filter { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 9px 14px; border-radius: 999px; font: 600 .85rem Manrope, sans-serif; cursor: pointer; }
     .filter[aria-pressed="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .project { min-height: 380px; padding: 30px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; transition: .25s ease; overflow: hidden; position: relative; }
-    .project::after { content: attr(data-index); position: absolute; right: 22px; top: 14px; color: rgba(255,255,255,.035); font: 700 6rem/1 Manrope; letter-spacing: -.09em; }
-    .project:hover { transform: translateY(-4px); border-color: rgba(89,225,255,.45); background: #0d1c30; }
-    .project[hidden] { display: none; }
-    .project-top { position: relative; z-index: 1; }
-    .stack { color: var(--cyan); font: .76rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .05em; }
-    .project h3 { margin: 14px 0 14px; max-width: 80%; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.03em; }
-    .project p { color: var(--muted); margin: 0; }
-    .project ul { padding-left: 18px; color: #d7e0e9; }
-    .project li { margin: 8px 0; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 24px; }
-    .project-tags span { padding: 5px 9px; background: rgba(89,225,255,.07); border: 1px solid rgba(89,225,255,.16); border-radius: 6px; color: var(--cyan-2); font: .72rem "DM Mono", monospace; }
-    .expertise { background: var(--ink-2); border-block: 1px solid var(--line); }
-    .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-    .capability { background: var(--ink-2); padding: 32px; min-height: 260px; }
-    .capability .num { color: var(--cyan); font: .76rem "DM Mono", monospace; }
-    .capability h3 { margin: 50px 0 12px; font-size: 1.35rem; }
-    .capability p { color: var(--muted); margin: 0; }
-    .tech-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 42px; }
-    .tech-cloud span { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; color: #d8e4ef; font: .83rem "DM Mono", monospace; }
-    .timeline { display: grid; grid-template-columns: 220px 1fr; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 26px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; position: relative; overflow: hidden; transition: transform .25s, border-color .25s; }
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(89,225,255,.12), transparent 45%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(89,225,255,.45); }
+    .card:hover::before { opacity: 1; }
+    .card[hidden] { display: none; }
+    .card h3 { margin: 10px 0 8px; font-size: 1.3rem; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    /* services */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service { padding: 30px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, rgba(89,225,255,.06), transparent 50%), var(--ink-2); display: flex; flex-direction: column; }
+    .service .num { color: var(--cyan); font: .76rem "DM Mono", monospace; }
+    .service h3 { margin: 26px 0 10px; font-size: 1.3rem; letter-spacing: -.02em; }
+    .service p { margin: 0 0 18px; color: var(--muted); }
+    .service small { margin-top: auto; color: var(--lime); font: .76rem "DM Mono", monospace; }
+    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .process div { padding: 20px; border-right: 1px solid var(--line); }
+    .process div:last-child { border-right: 0; }
+    .process b { display: block; color: var(--cyan); font: .74rem "DM Mono", monospace; margin-bottom: 6px; }
+    .process span { color: #d7e0e9; font-weight: 600; }
+
+    /* about + timeline */
+    .about { display: grid; grid-template-columns: .45fr 1.55fr; gap: 50px; align-items: start; }
+    .avatar { aspect-ratio: 1; border-radius: 20px; background: linear-gradient(135deg, var(--ink-3), #18314f); border: 1px solid var(--line); display: grid; place-items: center; font: 800 3.6rem Manrope; color: var(--cyan); overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .about p { color: #c5d2df; font-size: 1.08rem; margin: 0 0 16px; }
+    .timeline { display: grid; grid-template-columns: 200px 1fr; margin-top: 56px; }
     .timeline-item { display: contents; }
-    .timeline-date { padding: 28px 26px 28px 0; color: var(--cyan); font: .82rem "DM Mono", monospace; border-top: 1px solid var(--line); }
-    .timeline-copy { padding: 24px 0 30px 32px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); position: relative; }
-    .timeline-copy::before { content: ""; position: absolute; left: -5px; top: 31px; width: 9px; height: 9px; background: var(--ink); border: 2px solid var(--cyan); border-radius: 50%; }
-    .timeline-copy h3 { margin: 0; font-size: 1.25rem; }
+    .timeline-date { padding: 26px 24px 26px 0; color: var(--cyan); font: .8rem "DM Mono", monospace; border-top: 1px solid var(--line); }
+    .timeline-copy { padding: 22px 0 28px 30px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); position: relative; }
+    .timeline-copy::before { content: ""; position: absolute; left: -5px; top: 30px; width: 9px; height: 9px; background: var(--ink); border: 2px solid var(--cyan); border-radius: 50%; }
+    .timeline-copy h3 { margin: 0; font-size: 1.2rem; }
     .timeline-copy b { display: block; color: var(--muted); margin: 3px 0 10px; font-weight: 500; }
     .timeline-copy p { margin: 0; color: var(--muted); }
-    .contact { padding-top: 35px; }
-    .contact-panel { padding: 64px; border-radius: 22px; color: var(--ink); background: var(--cyan); display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 50px; position: relative; overflow: hidden; }
+
+    /* contact */
+    .contact { padding-top: 30px; }
+    .contact-panel { padding: 60px; border-radius: 22px; color: var(--ink); background: var(--cyan); display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 46px; position: relative; overflow: hidden; }
     .contact-panel::after { content: "{ }"; position: absolute; right: -20px; top: -50px; color: rgba(7,17,31,.08); font: 800 13rem/1 "DM Mono", monospace; }
     .contact-panel .kicker { color: #214053; }
-    .contact-panel h2 { max-width: 760px; position: relative; z-index: 1; }
-    .contact-panel p { margin: 18px 0 0; color: #234456; max-width: 670px; }
+    .contact-panel h2 { position: relative; z-index: 1; }
+    .contact-panel p { margin: 18px 0 0; color: #234456; max-width: 620px; }
     .contact-actions { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
     .contact-actions .button { border-color: rgba(7,17,31,.25); }
-    .contact-actions .button.primary { background: var(--ink); color: var(--text); border-color: var(--ink); }
-    footer { padding: 42px 0; color: var(--muted); }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .contact-actions .button.primary { background: var(--ink); color: var(--text); border-color: var(--ink); box-shadow: none; }
+    footer { padding: 40px 0; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: .9rem; }
     .footer-inner span:last-child { font: .76rem "DM Mono", monospace; }
-    :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-    @media (max-width: 850px) {
-      .nav-links a:not(.contact-link) { display: none; }
-      .hero { min-height: auto; padding-top: 90px; }
-      .hero-grid, .section-head, .contact-panel { grid-template-columns: 1fr; }
-      .signal { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
-      .proof-grid { grid-template-columns: repeat(2,1fr); }
-      .proof-item:nth-child(2) { border-right: 0; }
-      .proof-item:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .projects, .capabilities { grid-template-columns: 1fr; }
-      .timeline { grid-template-columns: 130px 1fr; }
-      .contact-panel { padding: 42px 30px; }
-    }
-    @media (max-width: 520px) {
-      .shell { width: min(100% - 26px, var(--max)); }
-      h1 { font-size: clamp(3rem, 16vw, 4.8rem); }
-      section { padding: 78px 0; }
-      .proof-grid { grid-template-columns: 1fr; }
-      .proof-item, .proof-item:first-child { padding: 20px 0; border-right: 0; border-top: 1px solid var(--line); }
-      .proof-item:first-child { border-top: 0; }
-      .project { padding: 24px; min-height: 410px; }
-      .timeline { display: block; }
-      .timeline-item { display: block; }
-      .timeline-date { padding-bottom: 5px; }
-      .timeline-copy { border-left: 0; padding-left: 0; }
-      .timeline-copy::before { display: none; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
+    .case-media.reveal { transform: translateY(50px) scale(.96) rotateX(6deg); transform-origin: 50% 100%; }
+    .case-media.reveal.in { transform: none; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.cta) { display: none; }
+      .hero-grid, .case, .case:nth-of-type(even), .section-head, .about, .contact-panel { grid-template-columns: 1fr; }
+      .case:nth-of-type(even) .case-media { order: 0; }
+      .showcase { margin-top: 10px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .grid, .services, .caps { grid-template-columns: 1fr; }
+      .process { grid-template-columns: 1fr 1fr; }
+      .process div:nth-child(2) { border-right: 0; }
+      .process div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .legacy { grid-template-columns: 1fr; }
+      .legacy .arrow { transform: rotate(90deg); justify-self: center; animation: none; }
+      .avatar { max-width: 220px; }
+      .timeline { grid-template-columns: 1fr; }
+      .timeline-date { padding: 22px 0 0; }
+      .timeline-copy { border-top: 0; padding-top: 8px; }
+      .contact-panel { padding: 36px 24px; }
+      section { padding: 80px 0; }
+      .case-media .browser.mini { right: -2%; }
+      .chip.c1 { left: 0; bottom: 6%; } .chip.c2 { right: 0; top: -6%; }
+      .b2 { right: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal, .msg { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
+  <header class="nav" id="top">
     <div class="shell nav-inner">
-      <a class="brand" href="#top" aria-label="Anas Abdullah, home"><span class="brand-mark">AA</span><span>Anas Abdullah</span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a>
-        <a class="contact-link" href="#contact">Let’s talk</a>
+      <a class="brand" href="#top" aria-label="Hafiz Anas Abdullah, home"><span class="brand-mark">HA</span><span>Hafiz Anas Abdullah</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a>
+        <a class="cta" href="mailto:hafizmwk@gmail.com?subject=Project%20or%20role%20inquiry">Hire me</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <div class="hero">
       <div class="shell hero-grid">
         <div>
-          <p class="eyebrow">Anas Abdullah</p>
-          <h1>Senior Backend &amp; Full-Stack Engineer</h1>
-          <p class="intro">I’m Anas Abdullah, a Lahore-based engineer with 8+ years of experience building production applications in Node.js, NestJS, PHP, and Laravel. At Softzee Solutions, I’ve provided technical leadership for a six-person team and built backend workflows for subscriptions, payments, bookings, and multi-role platforms.</p>
+          <p class="eyebrow">Senior Backend &amp; Full Stack Engineer · Team Lead</p>
+          <h1>I build the backends behind <span class="rotator" aria-live="off"><span class="on">payments.</span><span>subscriptions.</span><span>marketplaces.</span><span>SaaS platforms.</span></span></h1>
+          <p class="intro">8+ years shipping production systems in NestJS and Laravel, with React and Next.js on the front end. I lead a six-person team at Softzee Solutions and build products used by tens of thousands of people across Pakistan.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#work">View selected work</a>
-            <a class="button" href="#contact">Get in touch</a>
+            <a class="button primary" href="#work">See the work ↓</a>
+            <a class="button" href="#services">Hire me for a project</a>
+          </div>
+          <p class="availability"><i></i>Open to senior roles in Lahore or remote · Taking freelance projects</p>
+        </div>
+        <div class="showcase" aria-label="Screens from products I have built">
+          <div class="stage">
+            <figure class="browser b1" style="margin:0">
+              <div class="bar"><i></i><i></i><i></i><span>gympassport.pk</span></div>
+              <video src="assets/work/gympassport.mp4" poster="assets/work/gp-home.webp" autoplay muted loop playsinline aria-label="GymPassport walkthrough"></video>
+            </figure>
+            <figure class="browser b2" style="margin:0">
+              <div class="bar"><i></i><i></i><i></i><span>bnwcollections.com</span></div>
+              <video src="assets/work/bnw.mp4" poster="assets/work/bnw-home.webp" autoplay muted loop playsinline aria-label="BNW Collections walkthrough"></video>
+            </figure>
+            <div class="chip c1"><b>500+</b>venues on one platform</div>
+            <div class="chip c2"><b>7</b>payment gateways integrated</div>
           </div>
         </div>
-        <aside class="signal" aria-label="Professional focus">
-          <span class="signal-label">Current focus</span>
-          <strong>Senior backend and full-stack engineering</strong>
-          <span class="signal-label">Based in</span>
-          <strong>Lahore, Pakistan</strong>
-          <span class="availability"><i aria-hidden="true"></i> Open to on-site and hybrid roles in Lahore and selected freelance projects</span>
-        </aside>
       </div>
-    </section>
-
-    <div class="proof-strip" aria-label="Core professional strengths">
-      <div class="shell proof-grid">
-        <div class="proof-item"><b>Building since</b><span>2017</span></div>
-        <div class="proof-item"><b>Primary stacks</b><span>Node.js + Laravel</span></div>
-        <div class="proof-item"><b>Product domains</b><span>SaaS, fitness, commerce</span></div>
-        <div class="proof-item"><b>Specialties</b><span>APIs, payments, RBAC</span></div>
+      <div class="shell">
+        <div class="stats">
+          <div class="stat"><b data-count="8" data-suffix="+">0</b><span>Years in production</span></div>
+          <div class="stat"><b data-count="6">0</b><span>Engineers I lead</span></div>
+          <div class="stat"><b data-count="11">0</b><span>Products shipped</span></div>
+          <div class="stat"><b data-count="10" data-suffix="K+">0</b><span>Products in one catalog</span></div>
+        </div>
       </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track">
+        <span>NestJS</span><span>Node.js</span><span>TypeScript</span><span>Laravel</span><span>PHP</span><span>MongoDB</span><span>MySQL</span><span>Redis / Bull</span><span>Next.js</span><span>React</span><span>Stripe</span><span>Apple IAP</span><span>PayFast</span><span>Paymob</span><span>AWS S3</span><span>Firebase</span><span>OpenAI API</span>
+        <span>NestJS</span><span>Node.js</span><span>TypeScript</span><span>Laravel</span><span>PHP</span><span>MongoDB</span><span>MySQL</span><span>Redis / Bull</span><span>Next.js</span><span>React</span><span>Stripe</span><span>Apple IAP</span><span>PayFast</span><span>Paymob</span><span>AWS S3</span><span>Firebase</span><span>OpenAI API</span>
+      </div></div>
     </div>
 
     <section id="work">
       <div class="shell">
-        <div class="section-head">
-          <span class="kicker">Selected work / 01</span>
-          <div><h2>Products with real operational depth.</h2><p class="section-lede">A selection of multi-role platforms, marketplaces and subscription products I have helped develop across Node.js and Laravel ecosystems.</p></div>
+        <div class="section-head reveal">
+          <div class="kicker">Selected work / 01</div>
+          <div>
+            <h2>Real products, real money moving through them.</h2>
+            <p class="section-lede">Four platforms where I owned the hard parts: who can see what, who gets paid how much, and what happens when a payment fails at 2am.</p>
+          </div>
         </div>
-        <div class="filters" role="group" aria-label="Filter projects by technology">
-          <button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button>
+
+        <article class="case">
+          <div class="case-media reveal">
+            <figure class="browser" style="margin:0">
+              <div class="bar"><i></i><i></i><i></i><span>gympassport.pk/locateGym</span></div>
+              <video src="assets/work/gympassport.mp4" poster="assets/work/gp-venues.webp" autoplay muted loop playsinline preload="none" aria-label="GymPassport venue discovery and corporate pages"></video>
+            </figure>
+          </div>
+          <div class="reveal d1">
+            <div class="case-tag">Corporate wellness · B2B SaaS</div>
+            <h3>GymPassport</h3>
+            <p>One membership for 500+ gyms, pools, padel courts and health services, sold to employees through their companies.</p>
+            <dl>
+              <dt>Problem</dt><dd>Operators, venues, corporates, employees and finance teams all needed one system with strict boundaries between them.</dd>
+              <dt>My role</dt><dd>Core backend in NestJS and MongoDB, plus the Laravel → NestJS modernisation.</dd>
+              <dt>Built</dt><dd>Scoped multi-portal identity, subscriptions and entitlements, bookings, QR check-ins, invoices, payouts, reports and venue discovery.</dd>
+            </dl>
+            <div class="metrics"><span><b>500+</b>partner venues</span><span><b>5</b>role-scoped portals</span><span><b>100+</b>corporate partners</span></div>
+            <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>PayFast</span><span>PDFKit</span><span>QR</span><span>AWS S3</span></div>
+            <div class="case-links"><a href="https://gympassport.pk" target="_blank" rel="noopener">Visit live site ↗</a></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media reveal">
+            <div class="phone" aria-label="Illustration of the WhatsApp product search flow">
+              <div class="phone-screen">
+                <div class="wa-head"><i>BnW</i><div>BNW Collections<small>WhatsApp · AI product search</small></div></div>
+                <div class="wa-body" id="wa"></div>
+              </div>
+            </div>
+            <p class="demo-note">Sample conversation · real catalog items and prices · the API&#39;s reply format</p>
+          </div>
+          <div class="reveal d1">
+            <div class="case-tag">E-commerce · AI search API</div>
+            <h3>BNW Collections</h3>
+            <p>A Laravel e-commerce platform with a catalog of 10,000+ electronics, plus an OpenAI-powered search API that lets WhatsApp customers ask for products in mixed Urdu and English.</p>
+            <dl>
+              <dt>Problem</dt><dd>Customers message in Roman Urdu ("sasti earbuds 5000 tak"), which keyword search can't understand.</dd>
+              <dt>My role</dt><dd>Built the platform's commerce workflows and the natural-language search API that the WhatsApp ordering team integrates with.</dd>
+              <dt>The API</dt><dd><code style="font:.8rem 'DM Mono',monospace;color:#b4f3ff">POST /api/search { query, limit, page }</code> returns a ready-to-send WhatsApp reply with matching products, prices, stock status and links, in about 2 seconds.</dd>
+              <dt>Built</dt><dd>Variants, inventory, promotions, reviews, checkout, orders, returns, taxes, plus query and index optimisation.</dd>
+            </dl>
+            <div class="metrics"><span><b>10K+</b>products searchable</span><span><b>2</b>languages, one query</span></div>
+            <div class="tags"><span>Laravel</span><span>MySQL</span><span>OpenAI API</span><span>REST</span><span>Blade</span></div>
+            <div class="case-links"><a href="https://bnwcollections.com" target="_blank" rel="noopener">Visit live site ↗</a></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media reveal">
+            <div class="lifecycle" aria-label="Subscription lifecycle: trial, active, renewal, payment failed, retry, recovered">
+              <div class="lc-head"><span>subscription · sub_8F2K</span><span class="lc-src">Stripe · Apple IAP</span></div>
+              <ol>
+                <li><b>trial_started</b><span>7-day trial · localised price PKR / AED</span></li>
+                <li><b>activated</b><span>coupon FIT20 applied · invoice #1042</span></li>
+                <li><b>renewal_due</b><span>webhook received · job queued</span></li>
+                <li class="warn"><b>payment_failed</b><span>card declined · grace period opened</span></li>
+                <li><b>retry_scheduled</b><span>Bull job · attempt 2 of 3</span></li>
+                <li class="ok"><b>recovered</b><span>access kept · iOS + web in sync</span></li>
+              </ol>
+              <p class="demo-note" style="text-align:left;margin:12px 0 0">Illustrative event log · sample data</p>
+            </div>
+          </div>
+          <div class="reveal d1">
+            <div class="case-tag">Subscriptions · Coaching platforms</div>
+            <h3>CalisFix &amp; SM Fitness</h3>
+            <p>Two subscription fitness platforms where the billing logic is the product: localised pricing, coupons, and subscriptions that must stay in sync across Stripe on the web and Apple in-app purchases on iOS.</p>
+            <dl>
+              <dt>My role</dt><dd>NestJS and MongoDB backends, plus work across the React and Next.js clients.</dd>
+              <dt>Built</dt><dd>Payment and coupon flows (Paymob, Stripe, Apple IAP), invoices, workout and nutrition tooling, chat, notifications, analytics and role-aware privacy.</dd>
+            </dl>
+            <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>Stripe</span><span>Apple IAP</span><span>Paymob</span><span>Firebase</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media reveal">
+            <div class="legacy" aria-label="Legacy COBOL logic rebuilt as PHP and Oracle stored procedures">
+              <pre class="old">* legacy COBOL
+PROGRAM-ID. EPF-CALC.
+PROCEDURE DIVISION.
+  COMPUTE WS-BAL =
+    WS-BAL + WS-CONTRIB
+    + WS-PROFIT.
+  WRITE EPF-REC.</pre>
+              <div class="arrow">→</div>
+              <pre class="new">// Core PHP + Oracle
+$stmt = oci_parse($db,
+ 'BEGIN epf_pkg.post(
+   :emp, :amt, :period);
+  END;');
+oci_execute($stmt);
+// audited, reportable,
+// web-accessible</pre>
+            </div>
+          </div>
+          <div class="reveal d1">
+            <div class="case-tag">Public sector · Legacy modernisation</div>
+            <h3>WAPDA Employees Provident Fund</h3>
+            <p>At Power Information Technology Company, I helped move a provident-fund system for power-sector employees off legacy COBOL and onto Core PHP with Oracle SQL and stored procedures.</p>
+            <dl>
+              <dt>Why it matters</dt><dd>Real people's savings, decades of records, and no room for a wrong balance. It's the same discipline I now bring to payment systems.</dd>
+            </dl>
+            <div class="tags"><span>Core PHP</span><span>Oracle SQL</span><span>PL/SQL</span><span>COBOL migration</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="arch" id="how">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div class="kicker">How I build / 02</div>
+          <div>
+            <h2>The parts users never see, done properly.</h2>
+            <p class="section-lede">A typical platform I own: many client apps, one API with strict roles, payments handled through webhooks and queues, and nothing lost when a provider retries.</p>
+          </div>
+        </div>
+        <div class="arch-box reveal">
+          <svg viewBox="0 0 960 300" role="img" aria-label="Architecture: web, mobile and admin clients call a NestJS or Laravel API with auth and RBAC; it talks to payments, a Redis queue, MongoDB or MySQL and S3 storage; payment providers send webhooks back through the queue.">
+            <path class="wire" d="M170 60 H300 M170 150 H300 M170 240 H300"/>
+            <path class="flow" d="M170 60 H300"/><path class="flow" d="M170 150 H300" style="animation-delay:-.5s"/><path class="flow" d="M170 240 H300" style="animation-delay:-1s"/>
+            <path class="wire" d="M500 150 H580 M640 60 V40 H580 M500 120 L580 60 M500 180 L580 240 M500 150 L580 150"/>
+            <path class="flow" d="M500 120 L580 60"/><path class="flow" d="M500 150 L580 150" style="animation-delay:-.7s"/><path class="flow" d="M500 180 L580 240" style="animation-delay:-.3s"/>
+            <path class="wire" d="M780 60 H820 M780 150 H820 M780 240 H820"/>
+            <path class="flow" d="M820 60 C 880 60, 880 150, 780 150" style="animation-direction:reverse"/>
+            <g class="node"><rect x="20" y="35" width="150" height="50" rx="10"/><text x="38" y="58">Web · Next.js</text><text class="sub" x="38" y="75">customers</text></g>
+            <g class="node"><rect x="20" y="125" width="150" height="50" rx="10"/><text x="38" y="148">Mobile apps</text><text class="sub" x="38" y="165">iOS · Android</text></g>
+            <g class="node"><rect x="20" y="215" width="150" height="50" rx="10"/><text x="38" y="238">Admin portals</text><text class="sub" x="38" y="255">ops · finance</text></g>
+            <g class="node hot"><rect x="300" y="80" width="200" height="140" rx="14"/><text x="322" y="112">API · NestJS / Laravel</text><text class="sub" x="322" y="138">JWT + scoped identity</text><text class="sub" x="322" y="158">RBAC · validation</text><text class="sub" x="322" y="178">subscriptions · wallets</text><text class="sub" x="322" y="198">audit trail</text></g>
+            <g class="node"><rect x="580" y="35" width="200" height="50" rx="10"/><text x="598" y="58">Payments</text><text class="sub" x="598" y="75">Stripe · PayFast · IAP</text></g>
+            <g class="node"><rect x="580" y="125" width="200" height="50" rx="10"/><text x="598" y="148">Queue · Redis / Bull</text><text class="sub" x="598" y="165">webhooks · retries · jobs</text></g>
+            <g class="node"><rect x="580" y="215" width="200" height="50" rx="10"/><text x="598" y="238">MongoDB / MySQL</text><text class="sub" x="598" y="255">indexed · migrated</text></g>
+            <g class="node"><rect x="820" y="35" width="125" height="50" rx="10"/><text x="834" y="58">Webhooks</text><text class="sub" x="834" y="75">idempotent</text></g>
+            <g class="node"><rect x="820" y="125" width="125" height="50" rx="10"/><text x="834" y="148">FCM</text><text class="sub" x="834" y="165">push alerts</text></g>
+            <g class="node"><rect x="820" y="215" width="125" height="50" rx="10"/><text x="834" y="238">AWS S3</text><text class="sub" x="834" y="255">media · PDFs</text></g>
+          </svg>
+        </div>
+        <div class="caps">
+          <div class="cap reveal"><h3>Payments &amp; money flows</h3><p>Checkout, webhooks, coupons, wallets, commissions, invoices and payouts across Stripe, PayFast, Paymob, PayTabs and Apple IAP.</p></div>
+          <div class="cap reveal d1"><h3>Security &amp; access</h3><p>JWT auth, scoped identity across portals, role and permission controls, request sanitisation and audit trails.</p></div>
+          <div class="cap reveal d2"><h3>Safe modernisation</h3><p>Moving live Laravel or legacy systems to NestJS without stopping the business, from COBOL in 2017 to NestJS today.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div class="kicker">More projects / 03</div>
+          <div><h2>Marketplaces, bookings, media.</h2></div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter" type="button" data-filter="node" aria-pressed="false">Node.js / NestJS</button>
-          <button class="filter" type="button" data-filter="laravel" aria-pressed="false">PHP / Laravel</button>
+          <button class="filter" type="button" data-filter="php" aria-pressed="false">PHP / Laravel</button>
         </div>
-        <div class="projects" aria-live="polite">
-          <article class="project" data-stack="node" data-index="01"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>CalisFix</h3><p>Multi-role fitness coaching and subscription platform for clients, trainers, nutrition teams and administrators.</p><ul><li>Localized pricing and Paymob payment flows</li><li>Complex workout and nutrition program tooling</li><li>Chat, notifications, analytics and role-aware privacy</li></ul></div><div class="project-tags"><span>NestJS</span><span>React</span><span>Next.js</span><span>Payments</span></div></article>
-          <article class="project" data-stack="node" data-index="02"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>GymPassport</h3><p>Corporate wellness platform connecting operators, venue partners, businesses, employees and finance teams.</p><ul><li>Scoped multi-portal identity and permissions</li><li>Subscriptions, bookings and QR check-ins</li><li>Invoices, payouts, reports and exports</li></ul></div><div class="project-tags"><span>B2B SaaS</span><span>RBAC</span><span>PDFKit</span><span>QR</span></div></article>
-          <article class="project" data-stack="node" data-index="03"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>SM Fitness Platform</h3><p>Subscription fitness and education platform delivering programs, paid media and progress tracking across web and mobile.</p><ul><li>Stripe and Apple subscription lifecycles</li><li>Program completion and paid-access rules</li><li>Server-side administration and activity history</li></ul></div><div class="project-tags"><span>Stripe</span><span>Apple IAP</span><span>AWS S3</span><span>Firebase</span></div></article>
-          <article class="project" data-stack="laravel" data-index="04"><div class="project-top"><span class="stack">PHP · Laravel · MySQL</span><h3>BNW Collections</h3><p>E-commerce platform spanning catalog variants, inventory, promotions, checkout, orders and post-purchase operations.</p><ul><li>Reviews, ratings and product discounts</li><li>Variant-image and option-value integrity</li><li>Checkout, transaction and order workflows</li></ul></div><div class="project-tags"><span>Laravel</span><span>Eloquent</span><span>Blade</span><span>Commerce</span></div></article>
-          <article class="project" data-stack="laravel" data-index="05"><div class="project-top"><span class="stack">PHP · Laravel · MySQL</span><h3>Forsa Marketplace</h3><p>Location-aware multi-vendor marketplace for discovering nearby stores and offers and completing customer orders.</p><ul><li>Discovery, cart, wishlist and order APIs</li><li>Public browsing with protected transactions</li><li>Location-rich search and Stripe payments</li></ul></div><div class="project-tags"><span>Laravel</span><span>REST APIs</span><span>Stripe</span><span>Geolocation</span></div></article>
-          <article class="project" data-stack="laravel" data-index="06"><div class="project-top"><span class="stack">PHP · Laravel · MySQL</span><h3>Teachive / Dataxhub</h3><p>Education marketplace connecting students with tutors through booking, payments, wallets, commissions and payouts.</p><ul><li>Appointments and role-aware profiles</li><li>Student wallets and educator earnings</li><li>Social signup and administration</li></ul></div><div class="project-tags"><span>Laravel</span><span>Sanctum</span><span>Socialite</span><span>Wallets</span></div></article>
-          <article class="project" data-stack="node" data-index="07"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>Hemlock</h3><p>Social commerce marketplace covering sellers, catalog, multi-seller orders, commissions, shipping, ratings and moderation.</p><ul><li>Seller-aware checkout and inventory validation</li><li>Country-aware product visibility</li><li>Notifications and marketplace administration</li></ul></div><div class="project-tags"><span>NestJS</span><span>MongoDB</span><span>React</span><span>AWS S3</span></div></article>
-          <article class="project" data-stack="node" data-index="08"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>Apiece</h3><p>Creator-driven jigsaw platform combining media uploads, interactive puzzles, subscriptions and community features.</p><ul><li>Media-based puzzle creation and gameplay</li><li>Subscriptions, payments and moderation</li><li>Analytics, notifications and creator workflows</li></ul></div><div class="project-tags"><span>NestJS</span><span>MongoDB</span><span>React</span><span>Media</span></div></article>
-          <article class="project" data-stack="node" data-index="09"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>Community Social Backend</h3><p>Reusable backend for social and commerce-oriented community experiences.</p><ul><li>Feeds, nested comments and reactions</li><li>Follows, stories and saved posts</li><li>Notifications and direct/product chat</li></ul></div><div class="project-tags"><span>NestJS</span><span>MongoDB</span><span>Social</span><span>Chat</span></div></article>
-          <article class="project" data-stack="node" data-index="10"><div class="project-top"><span class="stack">Node.js · NestJS · MongoDB</span><h3>Frankfurt Chauffeur</h3><p>Multi-application chauffeur and ride-booking platform with role-specific operational workflows.</p><ul><li>Rebooking and priced add-ons</li><li>Payment-state transitions</li><li>Role-specific transactional workflows</li></ul></div><div class="project-tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>Payments</span></div></article>
-          <article class="project" data-stack="laravel" data-index="11"><div class="project-top"><span class="stack">Core PHP · Laravel · MySQL</span><h3>Grand Sapphire</h3><p>Banquet and event-management application supporting customers, events, rooms, guests and administration.</p><ul><li>Event, room and guest workflows</li><li>Customer and review management</li><li>Role-based administration</li></ul></div><div class="project-tags"><span>Core PHP</span><span>Laravel</span><span>MySQL</span><span>Events</span></div></article>
+        <div class="grid">
+          <article class="card reveal" data-stack="node"><div class="case-tag">NestJS · MongoDB · React</div><h3>Hemlock</h3><p>Social commerce marketplace: multi-seller orders, commissions, country-aware visibility, international shipping and moderation.</p></article>
+          <article class="card reveal d1" data-stack="node"><div class="case-tag">NestJS · Bull/Redis · Stripe</div><h3>Apiece</h3><p>Creator-driven jigsaw platform with async image processing, subscriptions, Apple IAP and moderation.</p></article>
+          <article class="card reveal d2" data-stack="node"><div class="case-tag">NestJS · Next.js</div><h3>Frankfurt Chauffeur</h3><p>Ride-booking platform: rebooking, priced add-ons, payment-state transitions and role-specific workflows.</p></article>
+          <article class="card reveal" data-stack="node"><div class="case-tag">NestJS · MongoDB</div><h3>Community Social Backend</h3><p>Reusable backend for feeds, nested comments, reactions, follows, stories, notifications and direct/product chat.</p></article>
+          <article class="card reveal d1" data-stack="php"><div class="case-tag">Laravel · Passport · Stripe</div><h3>Forsa Marketplace</h3><p>Location-aware multi-vendor marketplace with nearby discovery, offers, protected transactions and Stripe payments.</p></article>
+          <article class="card reveal d2" data-stack="php"><div class="case-tag">Laravel · Sanctum · Stripe</div><h3>Teachive / Dataxhub</h3><p>Tutor marketplace with bookings, student wallets, educator earnings, commissions and payout tracking.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="expertise" id="expertise">
+    <section id="services" class="arch">
       <div class="shell">
-        <div class="section-head"><span class="kicker">Engineering focus / 02</span><div><h2>Backend depth, product awareness.</h2><p class="section-lede">I work across the full delivery path, with the deepest focus on domain design, secure APIs and the operational details that keep products dependable.</p></div></div>
-        <div class="capabilities">
-          <article class="capability"><span class="num">01</span><h3>Domain-rich APIs</h3><p>Modular services for subscriptions, bookings, commerce, media and multi-role workflows with validation, documentation and clear boundaries.</p></article>
-          <article class="capability"><span class="num">02</span><h3>Payments &amp; money flows</h3><p>Checkout, webhooks, coupons, wallets, invoices, commissions, payouts and localized pricing across multiple payment ecosystems.</p></article>
-          <article class="capability"><span class="num">03</span><h3>Security &amp; access</h3><p>JWT authentication, scoped identity, role and permission controls, data privacy, request sanitization and audit trails.</p></article>
+        <div class="section-head reveal">
+          <div class="kicker">Work with me / 04</div>
+          <div>
+            <h2>Need the hard backend parts done right?</h2>
+            <p class="section-lede">I take on a small number of freelance projects alongside my role. Fixed scope, weekly demos and clean handover.</p>
+          </div>
         </div>
-        <div class="tech-cloud" aria-label="Technology toolkit"><span>Node.js</span><span>TypeScript</span><span>NestJS</span><span>Core PHP</span><span>Laravel</span><span>MongoDB</span><span>MySQL</span><span>Oracle SQL</span><span>PostgreSQL</span><span>React</span><span>Next.js</span><span>Redis</span><span>Stripe</span><span>AWS S3</span><span>Firebase</span><span>Docker</span><span>Git</span><span>Jenkins</span></div>
+        <div class="services">
+          <div class="service reveal"><span class="num">01</span><h3>Payment &amp; subscription integration</h3><p>Stripe, PayFast, Paymob or Apple IAP set up correctly, with webhooks, retries, coupons, invoices and refunds.</p><small>Typically 1–3 weeks · fixed scope</small></div>
+          <div class="service reveal d1"><span class="num">02</span><h3>Backend &amp; API build</h3><p>A secure NestJS or Laravel backend for your SaaS, marketplace or mobile app, with roles, admin panel and docs.</p><small>Milestone-based</small></div>
+          <div class="service reveal d2"><span class="num">03</span><h3>Modernisation &amp; rescue</h3><p>Audit, stabilise and migrate an existing Laravel or legacy system to NestJS without stopping the business.</p><small>Starts with a paid audit</small></div>
+        </div>
+        <div class="process reveal">
+          <div><b>01</b><span>30-minute call</span></div>
+          <div><b>02</b><span>Written scope &amp; fixed quote</span></div>
+          <div><b>03</b><span>Weekly demos</span></div>
+          <div><b>04</b><span>Handover with docs</span></div>
+        </div>
       </div>
     </section>
 
-    <section id="experience">
+    <section id="about">
       <div class="shell">
-        <div class="section-head"><span class="kicker">Experience / 03</span><div><h2>Built through long-term product work.</h2><p class="section-lede">My experience spans government-scale public systems and sustained product engineering across fitness, wellness, commerce, education and marketplaces.</p></div></div>
-        <div class="timeline">
-          <article class="timeline-item"><div class="timeline-date">2020 — Present</div><div class="timeline-copy"><h3>Senior Backend / Full-Stack Developer</h3><b>Softzee Solutions</b><p>Building and maintaining production platforms across Node.js, NestJS, PHP, Laravel, React and Next.js, with ownership across APIs, payments, administration and deployment-facing workflows.</p></div></article>
-          <article class="timeline-item"><div class="timeline-date">2017 — 2020</div><div class="timeline-copy"><h3>Web Developer</h3><b>Power Information Technology Company · Ministry of Energy</b><p>Contributed to public-facing and internal web systems, including a customer complaint management platform used across Pakistan’s power sector.</p></div></article>
+        <div class="about">
+          <div class="avatar reveal"><img src="assets/hafiz-anas-abdullah.jpg" alt="Hafiz Anas Abdullah" onerror="this.remove()">HA</div>
+          <div class="reveal d1">
+            <div class="kicker">About / 05</div>
+            <h2 style="margin:12px 0 24px">Hi, I'm Anas.</h2>
+            <p>I started in 2017 rebuilding legacy government systems for Pakistan's power sector, including moving a provident-fund system off COBOL. Since 2020 I've built and led product work at Softzee Solutions on fitness, wellness, commerce and education platforms with real money moving through them.</p>
+            <p>I'm most useful where business rules get complicated: who can see what, who gets paid how much, and what happens when a subscription renews on iOS but fails on the web. I care about clear APIs, boring reliability, and code the next developer can understand.</p>
+            <p>I use AI-assisted tools (Cursor, Claude Code) to ship faster without lowering review standards.</p>
+          </div>
+        </div>
+        <div class="timeline" id="experience">
+          <div class="timeline-item reveal">
+            <div class="timeline-date">Dec 2020 — Present</div>
+            <div class="timeline-copy"><h3>Full Stack Engineer &amp; Team Lead</h3><b>Softzee Solutions · Lahore</b><p>Lead a six-person team across backend, frontend, mobile and QA. I own architecture, APIs and payment integrations, plus code reviews and production support for SaaS, marketplace and subscription products.</p></div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-date">Oct 2017 — Dec 2020</div>
+            <div class="timeline-copy"><h3>Backend Developer (PHP / Oracle)</h3><b>Power Information Technology Company · Ministry of Energy</b><p>Rebuilt the WAPDA Employees Provident Fund system from COBOL, and built a customer complaint management platform used across Pakistan's power sector.</p></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <div class="shell contact-panel">
-        <div><span class="kicker">Start a conversation / 04</span><h2>Looking for someone who can own the difficult backend parts?</h2><p>I’m open to senior backend, full-stack and technical leadership opportunities where reliable APIs, complex business logic and practical product thinking matter.</p></div>
-        <div class="contact-actions"><a class="button primary" href="https://www.linkedin.com/in/hafiz-anas-abdullah/" target="_blank" rel="noreferrer">Contact me on LinkedIn</a><a class="button" href="https://github.com/hafiz-anas-abdullah" target="_blank" rel="noreferrer">View GitHub profile</a></div>
+      <div class="shell">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="kicker">Start a conversation / 06</div>
+            <h2>Have a product with complicated backend logic?</h2>
+            <p>Tell me what you're building, whether it's a role or a project. I reply within 24 hours.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:hafizmwk@gmail.com?subject=Project%20or%20role%20inquiry">Email me · hafizmwk@gmail.com</a>
+            <a class="button" href="https://www.linkedin.com/in/hafiz-anas-abdullah/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="button" href="https://github.com/hafiz-anas-abdullah" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="shell footer-inner"><span>© 2026 Anas Abdullah. Built to show the work behind the title.</span><span>Node.js · Core PHP · Laravel · Product Engineering</span></div></footer>
+  <footer><div class="shell footer-inner"><span>© 2026 Hafiz Anas Abdullah · Lahore, Pakistan</span><span>Payments · Subscriptions · Multi-role platforms</span></div></footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter');
-    const projects = document.querySelectorAll('.project');
-    buttons.forEach(button => button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      projects.forEach(project => { project.hidden = filter !== 'all' && project.dataset.stack !== filter; });
-    }));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // scroll progress
+    const bar = document.querySelector('.progress');
+    addEventListener('scroll', () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`; }, { passive: true });
+    // reveal + counters
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+    }), { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const cio = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+      if (reduce) { el.textContent = end + suf; return; }
+      const t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+    // headline rotator
+    const words = document.querySelectorAll('.rotator span'); let wi = 0;
+    if (!reduce) setInterval(() => { const prev = words[wi]; prev.classList.remove('on'); prev.classList.add('was'); setTimeout(() => { prev.style.transition = 'none'; prev.classList.remove('was'); prev.offsetWidth; prev.style.transition = ''; }, 600); wi = (wi + 1) % words.length; words[wi].classList.add('on'); }, 2400);
+    // hero tilt
+    const stage = document.querySelector('.stage'), show = document.querySelector('.showcase');
+    if (!reduce && matchMedia('(pointer:fine)').matches) {
+      show.addEventListener('mousemove', e => { const r = show.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; stage.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`; });
+      show.addEventListener('mouseleave', () => stage.style.transform = '');
+    }
+    // card spotlight
+    document.querySelectorAll('.card').forEach(c => c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+    // filters
+    const buttons = document.querySelectorAll('.filter'), cards = document.querySelectorAll('.card');
+    buttons.forEach(b => b.addEventListener('click', () => { const f = b.dataset.filter; buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cards.forEach(c => c.hidden = f !== 'all' && c.dataset.stack !== f); }));
+    // whatsapp demo
+    const wa = document.getElementById('wa');
+    const script = [
+      ['in', 'noise cancelling earbuds 30k tak?'],
+      ['typing', 'typing…'],
+      ['out', '🔍 <b>noise cancelling earbuds 30k tak?</b><div class="p"><span>1. Anker Soundcore Liberty 4 Pro</span><b>Rs 28,999</b></div><div class="p"><span>2. Soundpeats Life ANC</span><b>Rs 10,299</b></div><div class="p"><span>3. Sony WF-C700 Noise Canceling</span><b>Rs 29,999</b></div><div class="p"><span style="color:#53bdeb">bnwcollections.com/products/…</span></div>'],
+      ['in', 'gopro hero 12 black ya blue available?'],
+      ['typing', 'typing…'],
+      ['out', '🔍 <b>gopro hero 12 black ya blue available?</b><div class="p"><span>GoPro Hero 12 Black · 64GB card &amp; case</span><b>Rs 97,999</b></div><div class="p"><span>+ 9 related GoPro results, each with price and link</span></div>']
+    ];
+    let running = false;
+    const play = async () => {
+      if (running) return; running = true;
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      while (true) {
+        wa.innerHTML = '';
+        for (const [cls, html] of script) {
+          const m = document.createElement('div'); m.className = 'msg ' + (cls === 'typing' ? 'out typing' : cls); m.innerHTML = html; wa.appendChild(m);
+          await sleep(60); m.classList.add('show');
+          await sleep(cls === 'typing' ? 1100 : 1700);
+          if (cls === 'typing') m.remove();
+        }
+        if (reduce) break;
+        await sleep(3500);
+      }
+    };
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .4 }).observe(wa);
+    // subscription lifecycle
+    const steps = document.querySelectorAll('.lifecycle li');
+    if (reduce) steps.forEach(s => s.classList.add('lit'));
+    else new IntersectionObserver((e, o) => {
+      if (!e[0].isIntersecting) return; o.disconnect(); let i = 0;
+      const tick = () => { steps.forEach((s, k) => { s.classList.toggle('lit', k <= i); s.classList.toggle('now', k === i); }); i = (i + 1) % (steps.length + 2); };
+      tick(); setInterval(tick, 1100);
+    }, { threshold: .4 }).observe(document.querySelector('.lifecycle'));
   </script>
 </body>
 </html>
