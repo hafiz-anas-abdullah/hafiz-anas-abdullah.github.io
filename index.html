@@ -378,7 +378,7 @@
           <div class="kicker">Selected work / 01</div>
           <div>
             <h2>Real products, real money moving through them.</h2>
-            <p class="section-lede">Five platforms where I owned the hard parts: who can see what, who gets paid how much, and what happens when a payment fails at 2am.</p>
+            <p class="section-lede">Six platforms where I owned the hard parts: who can see what, who gets paid how much, and what happens when a payment fails at 2am.</p>
           </div>
         </div>
 
@@ -455,19 +455,19 @@
 
         <article class="case">
           <div class="case-media reveal">
-            <div class="phones" data-gallery="Calisfix iOS app">
-              <img src="assets/work/calisfix-1.webp" alt="Calisfix home: Arabic–English calisthenics programs" loading="lazy" data-zoom>
-              <img src="assets/work/calisfix-3.webp" alt="Calisfix private 1-to-1 coaching plan" loading="lazy" data-zoom>
-              <img src="assets/work/calisfix-4.webp" alt="Calisfix nutrition plan by day" loading="lazy" data-zoom>
-              <img src="assets/work/calisfix-2.webp" alt="Calisfix mobility program" loading="lazy" data-zoom hidden>
-              <img src="assets/work/calisfix-5.webp" alt="Calisfix metrics and workout video" loading="lazy" data-zoom hidden>
+            <div class="phones" data-gallery="Saturno Movement iOS app">
+              <img src="assets/work/sm-app-3.webp" alt="Saturno beginner calisthenics guide" loading="lazy" data-zoom>
+              <img src="assets/work/sm-app-5.webp" alt="Saturno programs and workouts library" loading="lazy" data-zoom>
+              <img src="assets/work/sm-app-4.webp" alt="Saturno exercise level picker" loading="lazy" data-zoom>
+              <img src="assets/work/sm-app-1.webp" alt="Saturno Movement App Store cover" loading="lazy" data-zoom hidden>
+              <img src="assets/work/sm-app-2.webp" alt="Saturno bodyweight training" loading="lazy" data-zoom hidden>
             </div>
-            <p class="media-note">Calisfix iOS app · screens from its App Store listing</p>
+            <p class="media-note">Saturno Movement iOS app · screens from its App Store listing</p>
             <div class="lifecycle" aria-label="Subscription lifecycle: trial, active, renewal, payment failed, retry, recovered">
               <div class="lc-head"><span>subscription · sub_8F2K</span><span class="lc-src">Stripe · Apple IAP</span></div>
               <ol>
-                <li><b>trial_started</b><span>7-day trial · localised price PKR / AED</span></li>
-                <li><b>activated</b><span>coupon FIT20 applied · invoice #1042</span></li>
+                <li><b>trial_started</b><span>free trial · yearly plan selected</span></li>
+                <li><b>activated</b><span>coupon applied · invoice #1042</span></li>
                 <li><b>renewal_due</b><span>webhook received · job queued</span></li>
                 <li class="warn"><b>payment_failed</b><span>card declined · grace period opened</span></li>
                 <li><b>retry_scheduled</b><span>Bull job · attempt 2 of 3</span></li>
@@ -477,14 +477,49 @@
             </div>
           </div>
           <div class="reveal d1">
-            <div class="case-tag">Subscriptions · Coaching platforms</div>
-            <h3>CalisFix &amp; SM Fitness</h3>
-            <p>Two subscription fitness platforms where the billing logic is the product: localised pricing, coupons, and subscriptions that must stay in sync across Stripe on the web and Apple in-app purchases on iOS.</p>
+            <div class="case-tag">Subscriptions · Online fitness academy</div>
+            <h3>Saturno Movement</h3>
+            <p>An online movement academy with calisthenics, yoga, rings and home-training programs, sold as monthly or yearly memberships on the web and on iOS.</p>
             <dl>
-              <dt>My role</dt><dd>NestJS and MongoDB backends, plus work across the React and Next.js clients.</dd>
-              <dt>Built</dt><dd>Payment and coupon flows (Paymob, Stripe, Apple IAP), invoices, workout and nutrition tooling, chat, notifications, analytics and role-aware privacy.</dd>
+              <dt>Problem</dt><dd>One membership bought through Stripe on the web or Apple in-app purchase on iOS has to unlock the same content everywhere, and stay correct through renewals, failed payments and plan changes.</dd>
+              <dt>My role</dt><dd>NestJS and MongoDB backend, plus work on the React and Next.js web app.</dd>
+              <dt>Built</dt><dd>Subscription lifecycles across Stripe and Apple IAP, the membership plan catalog the website reads live, and member activity history.</dd>
             </dl>
-            <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>Stripe</span><span>Apple IAP</span><span>Paymob</span><span>Firebase</span></div>
+            <div class="metrics"><span><b>1,500+</b>exercises</span><span><b>200+</b>workouts</span><span><b>2</b>billing channels, one membership</span></div>
+            <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>Stripe</span><span>Apple IAP</span></div>
+            <div class="case-links"><a href="https://saturnomovement.com" target="_blank" rel="noopener">Visit live site ↗</a><a href="https://apps.apple.com/app/id1633860752" target="_blank" rel="noopener">App Store ↗</a></div>
+          </div>
+          <div class="strip reveal" data-gallery="Saturno Movement website">
+            <div class="strip-head"><b>Live website</b><span>saturnomovement.com · click any screen to enlarge</span></div>
+            <div class="strip-view"><div class="strip-track">
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>saturnomovement.com</span></div><img src="assets/work/sm-home.webp" alt="Saturno Movement homepage" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>saturnomovement.com</span></div><img src="assets/work/sm-programs.webp" alt="Guided programs: calisthenics and yoga" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>saturnomovement.com</span></div><img src="assets/work/sm-workouts.webp" alt="Workouts and practices library" loading="lazy" data-zoom></figure>
+              <figure class="browser" style="margin:0"><div class="bar"><i></i><i></i><i></i><span>saturnomovement.com</span></div><img src="assets/work/sm-plans.webp" alt="Membership plans from the live catalog" loading="lazy" data-zoom></figure>
+            </div></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-media reveal">
+            <div class="phones" data-gallery="Calisfix iOS app">
+              <img src="assets/work/calisfix-1.webp" alt="Calisfix home: Arabic–English calisthenics programs" loading="lazy" data-zoom>
+              <img src="assets/work/calisfix-3.webp" alt="Calisfix private 1-to-1 coaching plan" loading="lazy" data-zoom>
+              <img src="assets/work/calisfix-4.webp" alt="Calisfix nutrition plan by day" loading="lazy" data-zoom>
+              <img src="assets/work/calisfix-2.webp" alt="Calisfix mobility program" loading="lazy" data-zoom hidden>
+              <img src="assets/work/calisfix-5.webp" alt="Calisfix metrics and workout video" loading="lazy" data-zoom hidden>
+            </div>
+            <p class="media-note">Calisfix iOS app · screens from its App Store listing</p>
+          </div>
+          <div class="reveal d1">
+            <div class="case-tag">Subscriptions · Coaching platform</div>
+            <h3>Calisfix</h3>
+            <p>An Arabic–English calisthenics app with joint-safe training programs, private 1-to-1 coaching and nutrition plans.</p>
+            <dl>
+              <dt>My role</dt><dd>NestJS and MongoDB backend, plus work across the React and Next.js clients.</dd>
+              <dt>Built</dt><dd>Localised pricing, coupons and Paymob payments, coaching and nutrition tooling, chat, notifications and security controls.</dd>
+            </dl>
+            <div class="tags"><span>NestJS</span><span>MongoDB</span><span>Next.js</span><span>Paymob</span><span>AWS S3</span><span>Firebase</span></div>
             <div class="case-links"><a href="https://apps.apple.com/app/id6572310423" target="_blank" rel="noopener">Calisfix on the App Store ↗</a></div>
           </div>
         </article>
