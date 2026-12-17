@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hafiz-anas-abdullah.github.io/sitemap.xml
